@@ -6,6 +6,7 @@
  * 	This copyright notice must be included in all copies of this script.
  */
 
+
 define('PHP_MIN_VERSION', 'd.d');
 if (version_compare(PHP_VERSION, PHP_MIN_VERSION, '<')) {
 	die(sprintf(gettext('netPhotoGraphics requires PHP version %s or greater'), PHP_MIN_VERSION));
@@ -13,6 +14,9 @@ if (version_compare(PHP_VERSION, PHP_MIN_VERSION, '<')) {
 if (!class_exists('ZipArchive')) {
 	die('The extraction process requires the PHP ZipArchive class.');
 }
+
+header('Clear-Site-Data: "cache"'); //	invalidate any cached pages since this is a new install
+
 @ini_set('memory_limit', -1);
 set_time_limit(300);
 ob_implicit_flush(true);
@@ -89,7 +93,7 @@ $step = isset($_GET['process']) ? $_GET['process'] : 0;
 			<h2>Creating netPhotoGraphics _VERSION_ ZIP file</h2>
 			<?php
 			if ($step == 0) {
-				echo '<meta http-equiv="refresh" content="0; url=' . $const_webpath . '/' . $me . '?process=1&npgUpdate=' . $_SERVER['HTTP_HOST'] . hrtime(true) . '" />';
+				echo '<meta http-equiv="refresh" content="0; url=' . $const_webpath . '/' . $me . '?process=1&npgUpdate=' . $_SERVER['HTTP_HOST'] . '&to=_VERSION_&tag=' . hrtime(true) . '" />';
 				exit();
 			}
 			if (!$fp_tmp = fopen($zipfilename, 'w')) {
@@ -114,14 +118,14 @@ $step = isset($_GET['process']) ? $_GET['process'] : 0;
 		</div>
 	</body>
 	<?php
-	echo '<meta http-equiv="refresh" content="0; url=' . $const_webpath . '/' . $me . '?process=2&npgUpdate=' . $_SERVER['HTTP_HOST'] . hrtime(true) . '" />';
+	echo '<meta http-equiv="refresh" content="0; url=' . $const_webpath . '/' . $me . '?process=2&npgUpdate=' . $_SERVER['HTTP_HOST'] . '&to=_VERSION_&tag=' . hrtime(true) . '" />';
 	exit();
 }
 ?>
 <h2>Extracting netPhotoGraphics _VERSION_ files</h2>
 <?php
 if ($step == 2) {
-	echo '<meta http-equiv="refresh" content="0; url=' . $const_webpath . '/' . $me . '?process=3&npgUpdate=' . $_SERVER['HTTP_HOST'] . hrtime(true) . '" />';
+	echo '<meta http-equiv="refresh" content="0; url=' . $const_webpath . '/' . $me . '?process=3&npgUpdate=' . $_SERVER['HTTP_HOST'] . '&to=_VERSION_&tag=' . hrtime(true) . '" />';
 	exit();
 }
 
