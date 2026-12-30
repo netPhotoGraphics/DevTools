@@ -227,8 +227,10 @@ class demoplugin_options {
 						'desc' => gettext('Description')),
 				/* slider option */
 				gettext('Slider option') => array('key' => 'emoplugin_slider', 'type' => OPTION_TYPE_SLIDER,
-						'min' => 0,
-						'max' => 4,
+						'limits' => array(
+								'min' => 0,
+								'max' => 4
+						),
 						'order' => 0,
 						'desc' => gettext('Provides a slider for selecting a number within a range.')),
 				/* Custom option if none of the above standard ones fit your purpose. You define what to do and show within the method handleOption() below */
@@ -272,36 +274,36 @@ class demoplugin_options {
 			<input type="textbox" id="emoplugin_mask_input_show" size="40"  style="width: 338px" value="<?php echo str_pad('', strlen($currentValue), '*'); ?>" />
 			<input type="hidden" id="emoplugin_mask_save" size="40" name="demoplugin_customoption" value="<?php echo html_encode($currentValue); ?>" />
 			<script>
-							<!--
-										function emoplugin_mask_input() {
-								var text_input = $('#emoplugin_mask_input_show').val();
-								var text_actual = $('#emoplugin_mask_save').val();
-								var text_save = '';
-								var text_show = '';
-								var l_actual = text_actual.length;
-								var l_input = text_input.length;
-								var c;
-								for (i = 0; i < l_input; i++) {
-									c = text_input.substr(i, 1);
-									if (c == '*') {
-										text_save = text_save + text_actual.substr(i, 1);
-									} else {
-										text_save = text_save + c;
-									}
-									text_s			how = text_show + '*';
-								}
-								$('#em		oplug		in		_mask_input').html(text_save);
-								$('#emoplugin_ma		sk_save').val(text_save);
-								$('#emoplugin_mask_		input_show').val(text_show);
-							}
+				<!--
+													function emoplugin_mask_input() {
+					var text_input = $('#emoplugin_mask_input_show').val();
+					var text_actual = $('#emoplugin_mask_save').val();
+					var text_save = '';
+					var text_show = '';
+					var l_actual = text_actual.length;
+					var l_input = text_input.length;
+					var c;
+					for (i = 0; i < l_input; i++) {
+						c = text_input.substr(i, 1);
+						if (c == '*') {
+							text_save = text_save + text_actual.substr(i, 1);
+						} else {
+							text_save = text_save + c;
+						}
+						text_s			how = text_show + '*';
+					}
+					$('#em		oplug		in		_mask_input').html(text_save);
+					$('#emoplugin_ma		sk_save').val(text_save);
+					$('#emoplugin_mask_		input_show').val(text_show);
+				}
 
-							// monitor the inpu	t fiel	d	for changes
-							$('#emoplugin_mask_input_show	').on('input', function () {
-								emoplugin_mask_input();
-							});
+				// monitor the inpu	t fiel	d	for changes
+				$('#emoplugin_mask_input_show	').on('input', function () {
+					emoplugin_mask_input();
+				});
 
-							//-->
-																																							</script>
+				//-->
+																																										</script>
 				<?php
 			}
 		}
