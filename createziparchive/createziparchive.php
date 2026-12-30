@@ -30,12 +30,17 @@
  * 	Copyright (c) 2026 by Stephen L Billard for use in {@link https://https://github.com/netPhotoGraphics/netPhotoGraphics netPhotoGraphics}
  * 	This copyright notice MUST APPEAR in all copies of the script!
  */
+
+define('TEST_SOURCE', '/test_sites/dev/'); //	location of development code
+define('MASTER_SOURCE', '/github/netPhotoGraphics/'); //	location of the release repository
+define('DEVELOPMENT_SOURCE', '/github/netPhotoGraphics-DEV/'); //	locataion of the development repository
+
 @ini_set('memory_limit', '-1');
 define('TARGET', 'package/');
 if (isset($_GET['source']) && $_GET['source']) {
-	define('VARIENT', $_GET['source']);
+	define('VARIENT', ucfirst($_GET['source']));
 } else {
-	define('VARIENT', 'master');
+	define('VARIENT', 'Master');
 }
 
 echo '<h1>Creating ' . VARIENT . ' extract zip file</h1>';
@@ -47,23 +52,14 @@ if (!isset($_GET['process'])) {
 
 try {
 	switch (VARIENT) {
-		case 'DEV':
-			$sourcefolder = '/test_sites/dev/';
+		case 'Test':
+			$sourcefolder = TEST_SOURCE;
 			break;
-		case 'master':
-			$source = '/Downloads/netPhotoGraphics-' . VARIENT;
-			$sourcefolder = $source . '/';
-			$zip = new ZipArchive;
-			if ($zip->open($source . '.zip') === TRUE) {
-				$zip->extractTo('/Downloads/');
-				$zip->close();
-			} else {
-				echo 'extract failed';
-				exit();
-			}
+		case 'Master':
+			$sourcefolder = MASTER_SOURCE;
 			break;
-		case 'GIT':
-			$sourcefolder = '/github/netPhotoGraphics-DEV/';
+		case 'Dev':
+			$sourcefolder = DEVELOPMENT_SOURCE;
 			break;
 	}
 
